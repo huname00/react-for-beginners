@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import Movie from "../components/Movie";
+import MovieDetail from "../components/MovieDetail";
 
 function Detail(){
   const [loading, setLoading] = useState(true);
@@ -20,13 +20,15 @@ function Detail(){
   return (
     <div>
       {loading ? <h1>Loading...</h1> : 
-      <Movie
+      <MovieDetail
         key={movie.id}
         id={movie.id}
         coverImg={movie.medium_cover_image} 
         title={movie.title} 
+        year={movie.year}
         rating={movie.rating}
         runtime={movie.runtime}
+        language={movie.language}
         summary={movie.description_full} 
         genres={movie.genres} 
       />}
